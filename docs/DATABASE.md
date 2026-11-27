@@ -64,7 +64,7 @@ Main fields:
 
 \- password
 
-\- platform\_role
+\- platform\_role (nullable; platform\_admin only)
 
 \- email\_verified\_at
 
@@ -74,7 +74,11 @@ Main fields:
 
 
 
-The platform-level role is used for platform administration. Teacher and organization permissions are managed through workspace memberships. Student participation is managed through course enrollments.
+The platform\_role field is nullable for ordinary users. Its only permitted non-null value is platform\_admin, which grants access to platform-level administration.
+
+
+
+Teacher and organization roles are managed through workspace\_members. Student participation is managed through course\_enrollments. The users table does not store global teacher or student roles.
 
 
 
@@ -136,7 +140,21 @@ Main fields:
 
 
 
-A user can belong to multiple workspaces.
+Initial workspace roles:
+
+
+
+\- owner — owns and manages the workspace.
+
+\- teacher — manages courses and students within the workspace.
+
+
+
+Additional organization-level roles may be introduced in the future.
+
+
+
+A user's workspace permissions are determined by the role stored in this table, not by a global role in the users table.
 
 
 
@@ -532,7 +550,7 @@ Files may be associated with course content, course images, or student submissio
 
 
 
-Connects students to courses.
+Represents a user's enrollment and student participation in a specific course. A user becomes a student in the context of a course through this record. Student status is not stored as a global role in the users table.
 
 
 
